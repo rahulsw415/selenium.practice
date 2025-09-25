@@ -1,0 +1,46 @@
+package sample_project;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class HandleAlerts {
+    public static void main(String[] args) throws InterruptedException {
+        // Set ChromeDriver path
+        System.setProperty("webdriver.chrome.driver", "E:\\Training\\chromedriver-win32\\chromedriver.exe");
+        
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        // Open the page
+        driver.get("https://letcode.in/alert");
+
+        // 1. Simple Alert
+        driver.findElement(By.id("accept")).click();
+        Alert simpleAlert = driver.switchTo().alert();
+        System.out.println("Simple Alert Text: " + simpleAlert.getText());
+        simpleAlert.accept();  // Click OK
+
+        // 2. Confirm Alert
+        driver.findElement(By.id("confirm")).click();
+        Alert confirmAlert = driver.switchTo().alert();
+        System.out.println("Confirm Alert Text: " + confirmAlert.getText());
+        confirmAlert.dismiss();  // Click Cancel
+
+        // 3. Prompt Alert
+        driver.findElement(By.id("prompt")).click();
+        Alert promptAlert = driver.switchTo().alert();
+        System.out.println("Prompt Alert Text: " + promptAlert.getText());
+        promptAlert.sendKeys("Selenium User");  // Enter text
+        promptAlert.accept();  // Click OK
+
+        // 4. Modern Alert (Sweet Alert)
+     //   driver.findElement(By.id("modern")).click();
+     //   Thread.sleep(2000);  // wait for modal
+    //    driver.findElement(By.xpath("//button[text()='OK']")).click();
+
+        Thread.sleep(3000);
+        driver.quit();
+    }
+}

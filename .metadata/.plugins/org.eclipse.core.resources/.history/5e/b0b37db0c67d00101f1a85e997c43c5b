@@ -1,0 +1,42 @@
+package sample_project;
+
+
+	class Student {
+	    // Static variable → shared among all students
+	    static String schoolName = "ABC Public School";
+	    
+	    // Non-static variable → unique for each student
+	    String studentName;
+	    int rollNo;
+
+	    // Constructor
+	    Student(String name, int roll) {
+	        this.studentName = name;
+	        this.rollNo = roll;
+	    }
+
+	    // Method to display student info
+	    void displayInfo() {
+	        System.out.println("Name: " + studentName + ", Roll: " + rollNo + ", School: " + schoolName);
+	    }
+	    
+	
+	public static void main(String[] args) {
+		// Create objects
+        Student s1 = new Student("Rahul", 101);
+        Student s2 = new Student("Priya", 102);
+
+        // Display details
+        s1.displayInfo();
+        s2.displayInfo();
+
+        // Changing static variable using class name
+        Student.schoolName = "XYZ International School";
+
+        System.out.println("\nAfter changing schoolName:");
+        s1.displayInfo();
+        s2.displayInfo();
+
+	}
+
+}

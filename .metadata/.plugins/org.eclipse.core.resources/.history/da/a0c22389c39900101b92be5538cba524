@@ -1,0 +1,10 @@
+package sample_project;
+
+public class WebTableToExcel {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

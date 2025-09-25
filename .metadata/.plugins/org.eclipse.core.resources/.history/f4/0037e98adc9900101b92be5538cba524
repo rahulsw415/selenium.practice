@@ -1,0 +1,49 @@
+package sample_project;
+
+package sample_project;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.util.List;
+
+import org.apache.log4j.Logger;
+
+public class FindLinksWithLog4j {
+
+    private static final Logger logger = Logger.getLogger(FindLinksWithLog4j.class);
+
+    public static void main(String[] args) {
+        // Set ChromeDriver path
+        System.setProperty("webdriver.chrome.driver", "E:\\Training\\chromedriver-win32\\chromedriver.exe");
+
+        WebDriver driver = new ChromeDriver();
+        logger.info("Chrome browser launched.");
+
+        driver.manage().window().maximize();
+        driver.get("https://the-internet.herokuapp.com/");
+        logger.info("Navigated to the homepage: https://the-internet.herokuapp.com/");
+
+        // Find all links on the page
+        List<WebElement> allLinks = driver.findElements(By.tagName("a"));
+        logger.info("Total links found: " + allLinks.size());
+
+        for (WebElement link : allLinks) {
+            logger.info(link.getText() + " --> " + link.getAttribute("href"));
+        }
+
+        // Find the specific "Geolocation" link
+        WebElement geoLink = driver.findElement(By.linkText("Geolocation"));
+        logger.info("Specific link found: " + geoLink.getText() + " --> " + geoLink.getAttribute("href"));
+
+        // Click the Geolocation link (optional)
+        geoLink.click();
+        logger.info("Clicked on Geolocation link.");
+
+        // Close browser
+        driver.quit();
+        logger.info("Browser closed.");
+    }
+}

@@ -1,0 +1,5 @@
+2025-09-25 12:26:08,589 [main] INFO  sample_project.FindLinksWithLog4j - Browser launched
+2025-09-25 12:26:15,057 [main] INFO  sample_project.FindLinksWithLog4j - Opened homepage
+2025-09-25 12:26:15,102 [main] INFO  sample_project.FindLinksWithLog4j - Total links found: 46
+2025-09-25 12:26:15,129 [main] INFO  sample_project.FindLinksWithLog4j - Geolocation link found: https://the-internet.herokuapp.com/geolocation
+2025-09-25 12:26:15,236 [main] INFO  sample_project.FindLinksWithLog4j - Browser closed
